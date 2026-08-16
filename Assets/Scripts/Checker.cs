@@ -11,6 +11,7 @@ public class Checker : MonoBehaviour
     private List<Slot> _currentSlots;
 
     public event Action TrueAnswer;
+    public event Action FalseAnswer;
     public event Action SpawnNextImage;
 
     private void OnEnable()
@@ -41,9 +42,12 @@ public class Checker : MonoBehaviour
         {
             Debug.Log("Correct");
             TrueAnswer?.Invoke();
+            SpawnNextImage?.Invoke();
         }
-
-        SpawnNextImage?.Invoke();
+        else
+        {
+            FalseAnswer?.Invoke();
+        }
     }
 
     private string GetAnswer()
